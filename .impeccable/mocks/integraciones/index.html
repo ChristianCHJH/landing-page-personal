@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Integraciones · muestra</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Bricolage Grotesque", Arial, sans-serif; font-optical-sizing: auto; }
+
+    .franja {
+      --fondo: #eee8dd; --tinta: #1a1714; --tinta-2: #514a43; --tinta-3: #6b6359;
+      --ficha: #fffdf9; --ficha-hover: #fffdf9; --linea: #ddd4c6; --acento: #08857b;
+      --logo-reposo: grayscale(1) contrast(1.15) opacity(.7);
+      background: var(--fondo);
+      color: var(--tinta);
+      padding: 56px 16px;
+    }
+    .franja[data-tema="oscuro"] {
+      --fondo: #0b1626; --tinta: #eef2f6; --tinta-2: #b9c6d3; --tinta-3: #93a5b8;
+      --ficha: rgba(255, 255, 255, .03); --ficha-hover: #f6f8fa; --linea: #24384f; --acento: #2fb3a5;
+      --logo-reposo: brightness(0) invert(1) opacity(.72);
+    }
+    .franja-ancho { max-width: 1240px; margin: 0 auto; }
+    .ante { margin: 0; font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); }
+    .franja h2 { margin: 8px 0 6px; font-size: clamp(24px, 3vw, 34px); font-weight: 750; letter-spacing: -.025em; line-height: 1.05; }
+    .franja .baja { margin: 0 0 26px; color: var(--tinta-2); font-size: 16px; max-width: 60ch; }
+
+    .logos, .capacidades { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .capacidades { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 10px; }
+
+    .logo {
+      display: grid;
+      grid-template-rows: 64px auto;
+      align-items: center;
+      justify-items: center;
+      gap: 6px;
+      padding: 18px 14px 14px;
+      border: 1px solid var(--linea);
+      border-radius: 14px;
+      background: var(--ficha);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .logo img { display: block; height: var(--alto, 30px); width: auto; max-width: 100%; transition: filter .3s ease; }
+    .logo span { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .03em; color: var(--tinta-3); text-align: center; transition: color .25s ease; }
+
+    .cap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--linea);
+      border-radius: 14px;
+      background: var(--ficha);
+      font-size: 14.5px;
+      line-height: 1.2;
+      color: var(--tinta);
+      transition: border-color .25s ease;
+    }
+    .cap i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; font-size: 21px; color: var(--tinta-3); background: color-mix(in srgb, var(--tinta-3) 12%, transparent); transition: color .25s ease, background-color .25s ease; }
+    .cap small { display: block; margin-top: 2px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; color: var(--tinta-3); }
+
+    /* Gris en reposo y color al pasar el mouse, solo donde hay mouse; en táctil, siempre en color */
+    @media (hover: hover) {
+      .logo img { filter: var(--logo-reposo); }
+      .logo:hover img, .logo:focus-within img { filter: none; }
+      .logo:hover { background: var(--ficha-hover); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+      .franja[data-tema="oscuro"] .logo:hover span { color: #514a43; }
+      .cap:hover { border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+      .cap:hover i { color: #fff; background: #08857b; }
+    }
+    @media (hover: none) {
+      .franja[data-tema="oscuro"] .logo { background: var(--ficha-hover); }
+      .franja[data-tema="oscuro"] .logo span { color: #514a43; }
+      .cap i { color: #fff; background: #08857b; }
+    }
+
+    .nota { margin: 18px 0 0; font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; color: var(--tinta-3); }
+
+    @media (max-width: 900px) {
+      .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .capacidades { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <section class="franja" data-tema="claro" id="claro">
+    <div class="franja-ancho">
+      <p class="ante">Integraciones</p>
+      <h2>Se conecta con lo que ya usas</h2>
+      <p class="baja">Tu sistema emite comprobantes, cobra y avisa por WhatsApp sin que copies nada a mano.</p>
+      <ul class="logos" aria-label="Servicios con los que se integra">
+        <li class="logo"><img src="../../../assets/integraciones/sunat.svg" alt="SUNAT" style="--alto:30px" /><span>Facturación y Buzón SOL</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/niubiz.svg" alt="Niubiz" style="--alto:28px" /><span>Pasarela de pagos</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/izipay.svg" alt="Izipay" style="--alto:34px" /><span>Pasarela de pagos</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/whatsapp.svg" alt="WhatsApp" style="--alto:30px" /><span>Bots y mensajes automáticos</span></li>
+      </ul>
+      <ul class="capacidades" aria-label="Qué hace cada integración">
+        <li class="cap"><i class="ph ph-receipt" aria-hidden="true"></i><span>Facturación electrónica<small>Boletas y facturas</small></span></li>
+        <li class="cap"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>Buzón SOL<small>Avisos con Clave SOL</small></span></li>
+        <li class="cap"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Pinpad / POS<small>Cobro con tarjeta en caja</small></span></li>
+        <li class="cap"><i class="ph ph-robot" aria-hidden="true"></i><span>Bots de WhatsApp<small>Respuestas y avisos solos</small></span></li>
+        <li class="cap"><i class="ph ph-flow-arrow" aria-hidden="true"></i><span>Automatización<small>Procesos que corren solos</small></span></li>
+      </ul>
+      <p class="nota">Marcas de sus dueños; se muestran solo para indicar con qué se integra el sistema.</p>
+    </div>
+  </section>
+
+  <section class="franja" data-tema="oscuro" id="oscuro">
+    <div class="franja-ancho">
+      <p class="ante">Integraciones</p>
+      <h2>Se conecta con lo que ya usas</h2>
+      <p class="baja">Tu sistema emite comprobantes, cobra y avisa por WhatsApp sin que copies nada a mano.</p>
+      <ul class="logos" aria-label="Servicios con los que se integra">
+        <li class="logo"><img src="../../../assets/integraciones/sunat.svg" alt="SUNAT" style="--alto:30px" /><span>Facturación y Buzón SOL</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/niubiz.svg" alt="Niubiz" style="--alto:28px" /><span>Pasarela de pagos</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/izipay.svg" alt="Izipay" style="--alto:34px" /><span>Pasarela de pagos</span></li>
+        <li class="logo"><img src="../../../assets/integraciones/whatsapp.svg" alt="WhatsApp" style="--alto:30px" /><span>Bots y mensajes automáticos</span></li>
+      </ul>
+      <ul class="capacidades" aria-label="Qué hace cada integración">
+        <li class="cap"><i class="ph ph-receipt" aria-hidden="true"></i><span>Facturación electrónica<small>Boletas y facturas</small></span></li>
+        <li class="cap"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>Buzón SOL<small>Avisos con Clave SOL</small></span></li>
+        <li class="cap"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Pinpad / POS<small>Cobro con tarjeta en caja</small></span></li>
+        <li class="cap"><i class="ph ph-robot" aria-hidden="true"></i><span>Bots de WhatsApp<small>Respuestas y avisos solos</small></span></li>
+        <li class="cap"><i class="ph ph-flow-arrow" aria-hidden="true"></i><span>Automatización<small>Procesos que corren solos</small></span></li>
+      </ul>
+      <p class="nota">Marcas de sus dueños; se muestran solo para indicar con qué se integra el sistema.</p>
+    </div>
+  </section>
+</body>
+</html>

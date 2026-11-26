@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plano de lotes 3D · prototipo</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="plano3d.css" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f2ea; color: #1a1714; font-family: "Bricolage Grotesque", Arial, sans-serif; }
+    .demo { min-height: 100vh; display: grid; align-content: center; padding: 40px 16px; }
+    .demo-ancho { width: 100%; max-width: 1240px; margin: 0 auto; }
+    .demo-ante { margin: 0 0 14px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b6359; }
+    .demo-oscuro { background: #0b1626; }
+    .demo-oscuro .demo-ante { color: #93a5b8; }
+  </style>
+</head>
+<body>
+  <section class="demo demo-claro" id="claro">
+    <div class="demo-ancho">
+      <p class="demo-ante">Prototipo · plano de lotes en 3D · fondo claro</p>
+      <figure class="plano3d" data-tema="claro"></figure>
+    </div>
+  </section>
+
+  <section class="demo demo-oscuro" id="oscuro">
+    <div class="demo-ancho">
+      <p class="demo-ante">Prototipo · plano de lotes en 3D · fondo azul noche</p>
+      <figure class="plano3d" data-tema="oscuro"></figure>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="plano3d.js" defer></script>
+</body>
+</html>

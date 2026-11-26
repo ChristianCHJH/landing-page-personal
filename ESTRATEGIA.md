@@ -8,7 +8,8 @@ El cliente no compra "software". Compra **dejar de perder plata y tiempo**.
 La landing no debe explicar qué es un sistema: debe hacer que el dueño diga
 "eso me pasa a mí" y escriba por WhatsApp.
 
-Regla de copy: **nunca** "sistema, módulo, CRM, ERP, API" en titulares.
+~~Regla de copy: **nunca** "sistema, módulo, CRM, ERP, API" en titulares.~~
+**Superada el 2026-11-25:** Christian decidió que la palabra **«sistema» sí va en los titulares**, porque es lo que busca el cliente («sistema para mi inmobiliaria», «pasar el Excel a un sistema»). Siguen fuera de los titulares «módulo», «CRM», «ERP» y «API».
 Sí: "quién te debe", "cuánto vendiste hoy", "se te acabó el stock", "boletas", "cobrar".
 
 ## 2. Mercado (Lima / Perú)
@@ -138,5 +139,5 @@ rubros deslizables, "quién te atiende", pasos, FAQ (con schema), CTA final. SEO
 
 - Se quitó "Lo que cambia en tu día a día" (repetía el antes/después): 13.7 → 11 pantallas en celular.
 - Rubros pasan justo después del hero ("¿Qué negocio tienes?"); se sumaron veterinarias, spas/barberías y gimnasios (9 rubros).
-- Precio visible: **planes desde S/ 90 al mes**, con gancho SUNAT (emisión electrónica desde el RUC, junio 2026).
+- ~~Precio visible: **planes desde S/ 90 al mes**, con gancho SUNAT (emisión electrónica desde el RUC, junio 2026).~~ **Superado el 2026-11-25:** el desarrollo a medida no publica precio. La app de catálogo (S/ 90 cada 3 meses) también se retiró ese día: Abiel queda solo con desarrollo a medida. Ver `.agents/product-marketing.md`.
 - Celular: tarjetas de dolores, pasos y foto más compactos.
