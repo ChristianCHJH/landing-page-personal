@@ -2,3 +2,7 @@
 .impeccable/review/
 .impeccable/questions/
 .impeccable/config.local.json
+
+# Documentos internos: no se publican en el repositorio público
+.agents/
+.impeccable/investigacion/
