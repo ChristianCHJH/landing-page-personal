@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://landing-page-personal-kappa.vercel.app/sitemap.xml
+Sitemap: https://www.adiel.site/sitemap.xml
